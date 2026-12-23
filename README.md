@@ -1,22 +1,16 @@
-# FastAPI + Supabase Auth API
+# Autentikasi pengguna dengan FastAPI dan Supabase Auth
 
-API Backend berbasis **FastAPI** dan **Supabase Auth** untuk mengelola autentikasi pengguna dan mengamankan endpoint menggunakan JSON Web Token (JWT).
+API ini menangani pendaftaran dan proses masuk pengguna. Setelah pengguna berhasil masuk, Supabase Auth menerbitkan token akses dalam format JSON Web Token (JWT).
 
-## Fitur Utama
+Untuk mengakses rute yang dilindungi, aplikasi menyertakan token pada bagian `Authorization` di permintaan HTTP dengan skema `Bearer`. FastAPI menjalankan pemeriksaan token melalui `Depends()` sehingga setiap rute dapat memakai pemeriksaan yang sama.
 
-- **Sign Up**: Pendaftaran akun pengguna baru via Supabase Auth.
-- **Login**: Autentikasi pengguna dan penerbitan Access Token (JWT).
-- **Protected Routes**: Endpoint terproteksi yang membutuhkan Bearer Token pada HTTP Header.
-- **Middleware**: Verifikasi token terpusat menggunakan FastAPI `Depends()`.
+## Persiapan
 
-## Prasyarat
+Siapkan Python 3.10 atau lebih baru serta akun Supabase dengan URL proyek dan kunci anonim (`Anon Key`).
 
-- Python 3.10+
-- Akun Supabase (URL & Anon Key)
+## Menyalin proyek
 
-## Cara Menggunakan Proyek
-
-### 1. Clone Repository
 ```bash
-git clone [https://github.com/Aldy0125/fastapi-supabase-auth.git](https://github.com/Aldy0125/fastapi-supabase-auth.git)
+git clone https://github.com/Aldy0125/fastapi-supabase-auth.git
 cd fastapi-supabase-auth
+```
